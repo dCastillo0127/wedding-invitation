@@ -1,0 +1,57 @@
+:root {
+  /* Palette — Deep Emerald, Warm Ivory & Antique Gold */
+  --color-ivory: #faf7f2;
+  --color-parchment: #f2ede3;
+  --color-linen: #e7e0d2;
+  --color-sand: #d8c7ae;
+  --color-olive: #0b4631;
+  --color-olive-deep: #06281c;
+  --color-sage: #4a7261;
+  --color-gold: #b89862;
+  --color-gold-light: #dbc496;
+  --color-terracotta: #b47b6a;
+  --color-ink: #1f2421;
+  --color-ink-muted: #525954;
+  --color-ink-soft: #777e79;
+  --color-surface: #fffdf9;
+  --color-border: rgba(11, 70, 49, 0.16);
+  --color-border-strong: rgba(11, 70, 49, 0.32);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-script: 'Great Vibes', 'Cormorant Garamond', Georgia, cursive;
+  --font-sans: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: clamp(1.25rem, 1.8vw, 1.5rem);
+  --text-xl: clamp(1.75rem, 3vw, 2.5rem);
+  --text-2xl: clamp(2.25rem, 4.5vw, 3.75rem);
+  --text-hero: clamp(3rem, 7vw, 5.75rem);
+
+  /* Layout & Spacing */
+  --container-max: 1140px;
+  --container-narrow: 780px;
+  --section-pad-y: clamp(4.5rem, 9vw, 7.5rem);
+  --section-pad-x: clamp(1.25rem, 4vw, 2.5rem);
+
+  /* Radii & Shadows */
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 10px 30px rgba(6, 40, 28, 0.08);
+  --shadow-card: 0 20px 55px rgba(6, 40, 28, 0.12);
+  --shadow-envelope: 0 28px 70px rgba(4, 24, 17, 0.28);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-flap: cubic-bezier(0.45, 0.05, 0.25, 1);
+  --duration-fast: 220ms;
+  --duration-base: 450ms;
+  --duration-slow: 900ms;
+}

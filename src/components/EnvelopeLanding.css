@@ -1,0 +1,408 @@
+/* Scroll Runway: scrolling down smoothly opens the emerald envelope into Scene 2 (Save the Date) */
+.emerald-runway {
+  position: relative;
+  height: 235svh;
+  background-color: #062a1d;
+  --p: 0;
+  --seal-fade: 1;
+  --flap-open: 0;
+  --pocket-drop: 0;
+  --date-reveal: 0;
+}
+
+.emerald-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 42%, #0a3827 0%, #062a1d 60%, #041e15 100%);
+}
+
+/* Deep Emerald Interior Backdrop for Scene 2 */
+.emerald-interior {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 46%, #093524 0%, #062a1d 65%, #052117 100%);
+  z-index: 1;
+}
+
+/* Scene 2: Monumental Editorial Save the Date Typography */
+.save-date-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: clamp(2.5rem, 6.5svh, 4.5rem);
+  color: #f3efe6;
+  opacity: var(--date-reveal);
+  transform: translateY(calc((1 - var(--date-reveal)) * 10svh)) scale(calc(0.94 + var(--date-reveal) * 0.06));
+  pointer-events: none;
+  will-change: transform, opacity;
+  overflow: hidden;
+}
+
+.save-date__couple {
+  margin: 0 0 clamp(0.75rem, 2.5svh, 1.75rem);
+  font-family: var(--font-serif);
+  font-size: clamp(0.85rem, 2.2vw, 1.15rem);
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(243, 239, 230, 0.88);
+  text-align: center;
+}
+
+.save-date__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bodoni Moda', var(--font-serif);
+  font-weight: 400;
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' 18;
+  font-variant-numeric: lining-nums;
+  font-size: clamp(9.5rem, 30svh, 19rem);
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  color: #f4f0e7;
+  user-select: none;
+  width: 100%;
+  flex: 1;
+}
+
+.save-date__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.04em;
+}
+
+.save-date__row--mid {
+  align-items: center;
+}
+
+.save-date__label {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-serif);
+  font-size: clamp(0.75rem, 1.75vw, 1.05rem);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(243, 239, 230, 0.92);
+  text-align: left;
+  align-self: center;
+  margin-inline: clamp(0.2rem, 1vw, 0.75rem);
+  white-space: nowrap;
+}
+
+/* Shared 16:9 Envelope Coordinate System:
+   Locks the V-tip (50%, 71.5% of the photo) to exact (50vw, 55svh) on ALL screens */
+.emerald-geo {
+  position: absolute;
+  left: 50%;
+  top: 55svh;
+  width: clamp(680px, 114vw, 1780px);
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -71.5%);
+  pointer-events: none;
+}
+
+/* Lower Pocket + Photorealistic Emerald Scalloped Chantilly Lace */
+.emerald-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  transform: translateY(calc(var(--pocket-drop) * 48svh));
+  opacity: calc(1 - var(--pocket-drop));
+  will-change: transform, opacity;
+}
+
+.emerald-lace-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.8) saturate(1.38) contrast(1.12);
+  -webkit-mask-image: linear-gradient(180deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.95) 8%,
+      #000000 80%,
+      transparent 99%);
+  mask-image: linear-gradient(180deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.95) 8%,
+      #000000 80%,
+      transparent 99%);
+}
+
+.emerald-pocket__vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 48%, transparent 32%, rgba(3, 21, 15, 0.62) 100%),
+    linear-gradient(180deg, transparent 58%, rgba(4, 24, 17, 0.85) 88%, #062a1d 100%);
+}
+
+/* Hinged 3D Top Emerald Envelope Flap */
+.emerald-flap-perspective {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  perspective: 1700px;
+  pointer-events: none;
+}
+
+.emerald-flap {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 0%;
+  transform: rotateX(calc(var(--flap-open) * -145deg));
+  opacity: calc(1 - max(0, (var(--flap-open) - 0.55) / 0.45));
+  will-change: transform, opacity;
+  filter: drop-shadow(0 18px 28px rgba(2, 13, 9, 0.52));
+}
+
+.emerald-flap__surface {
+  position: absolute;
+  inset: 0;
+  /* Exact 42.7deg V-slope matching emerald-envelope-lace.jpg across all viewports */
+  clip-path: polygon(0% -100svh,
+      100% -100svh,
+      100% calc(55svh - 46.23vw),
+      50% 55svh,
+      0% calc(55svh - 46.23vw));
+  background:
+    radial-gradient(ellipse at 50% 28%, #104935 0%, #093526 60%, #06271c 100%);
+  overflow: hidden;
+}
+
+/* Align photographed emerald cotton texture inside the V-flap without top seam */
+.emerald-geo--flap {
+  opacity: 0.72;
+}
+
+.emerald-flap__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.74) saturate(1.38) contrast(1.06);
+  -webkit-mask-image: linear-gradient(180deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.45) 14%,
+      #000000 32%,
+      #000000 100%);
+  mask-image: linear-gradient(180deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.45) 14%,
+      #000000 32%,
+      #000000 100%);
+}
+
+.emerald-flap__cap {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 36svh;
+  background: linear-gradient(180deg, #072c20 0%, rgba(7, 44, 32, 0.65) 55%, transparent 100%);
+}
+
+.emerald-flap__sheen {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(255, 250, 240, 0.045), transparent 55%),
+    linear-gradient(180deg, rgba(3, 18, 12, 0.25) 0%, transparent 45%, rgba(2, 14, 10, 0.28) 100%);
+}
+
+/* Typography printed on the Emerald Top Flap */
+.emerald-flap__copy {
+  position: absolute;
+  top: clamp(4.25rem, 11.5svh, 7.25rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 620px);
+  text-align: center;
+  color: #f3ede0;
+  z-index: 2;
+}
+
+.emerald-flap__kicker {
+  margin: 0 0 clamp(1.75rem, 5svh, 3.25rem);
+  font-family: var(--font-serif);
+  font-size: clamp(0.82rem, 2.2vw, 1.05rem);
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(243, 237, 224, 0.88);
+  text-shadow: 0 2px 10px rgba(2, 15, 10, 0.4);
+}
+
+.emerald-flap__names {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  text-transform: uppercase;
+  color: #f6f0e4;
+  text-shadow: 0 3px 16px rgba(2, 14, 10, 0.42);
+}
+
+.emerald-flap__first {
+  font-size: clamp(2.05rem, 5.6vw, 3.45rem);
+  letter-spacing: 0.28em;
+  line-height: 1.15;
+  transform: translateX(-0.18em);
+}
+
+.emerald-flap__second-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.34em;
+  margin-top: 0.22em;
+  transform: translateX(0.16em);
+}
+
+.emerald-flap__script-amp {
+  font-family: var(--font-script);
+  text-transform: none;
+  font-size: clamp(2.35rem, 6.2vw, 3.85rem);
+  line-height: 1;
+  color: rgba(235, 224, 198, 0.92);
+  margin-right: 0.06em;
+}
+
+.emerald-flap__second {
+  font-size: clamp(2.05rem, 5.6vw, 3.45rem);
+  letter-spacing: 0.28em;
+  line-height: 1.15;
+}
+
+/* Sculpted Baroque Ivory Wax Seal centered right over the V-point */
+.emerald-wax-seal {
+  position: absolute;
+  left: 50%;
+  top: 57.5svh;
+  z-index: 8;
+  width: clamp(132px, 31vw, 186px);
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transform: translate(-50%, calc(-44% - (1 - var(--seal-fade)) * 26px)) scale(calc(0.84 + var(--seal-fade) * 0.16));
+  opacity: var(--seal-fade);
+  pointer-events: auto;
+  will-change: transform, opacity;
+  transition: filter 260ms ease;
+}
+
+.emerald-wax-seal:hover {
+  filter: brightness(1.04);
+}
+
+.emerald-wax-seal:focus-visible {
+  outline: 2px solid #f3ede0;
+  outline-offset: 8px;
+  border-radius: 50%;
+}
+
+.emerald-wax-seal__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter:
+    drop-shadow(0 20px 28px rgba(1, 12, 8, 0.62)) drop-shadow(0 5px 10px rgba(1, 12, 8, 0.4));
+  transition: transform 320ms var(--ease-editorial);
+}
+
+.emerald-wax-seal:hover .emerald-wax-seal__img {
+  transform: scale(1.04);
+}
+
+/* Bottom "Scroll to Open the Invitation" Prompt */
+.emerald-scroll-prompt {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(2rem, 6svh, 3.5rem);
+  transform: translate(-50%, calc((1 - var(--seal-fade)) * 18px));
+  z-index: 8;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  border: none;
+  background: transparent;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  color: rgba(243, 237, 224, 0.84);
+  opacity: var(--seal-fade);
+  will-change: transform, opacity;
+}
+
+.emerald-scroll-prompt__label {
+  font-family: var(--font-serif);
+  font-size: clamp(0.76rem, 2vw, 0.92rem);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.emerald-scroll-prompt__arrow {
+  display: inline-flex;
+  color: var(--color-gold-light);
+  animation: scrollBounce 2.1s ease-in-out infinite;
+}
+
+.emerald-scroll-prompt:hover {
+  color: #ffffff;
+}
+
+/* Mobile sizing for monumental Save the Date numbers and envelope */
+@media (max-width: 680px) {
+  .emerald-flap__copy {
+    top: 11.5svh;
+  }
+
+  .emerald-wax-seal {
+    top: 58.5svh;
+    width: clamp(138px, 37vw, 174px);
+  }
+
+  .save-date-layer {
+    padding-top: 9svh;
+  }
+
+  .save-date__stack {
+    font-size: clamp(8.5rem, 42vw, 13.5rem);
+    line-height: 0.78;
+  }
+
+  .save-date__label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    margin-inline: 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emerald-runway {
+    height: auto;
+  }
+
+  .emerald-stage {
+    position: relative;
+    min-height: 100svh;
+  }
+}
