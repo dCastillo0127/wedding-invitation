@@ -1,7 +1,7 @@
-/* Scroll Runway: scrolling down smoothly opens the emerald envelope into Scene 2 (Save the Date) */
+/* Scroll Runway: scrolling down opens the emerald envelope into Scene 2 (Save the Date) with a generous hold */
 .emerald-runway {
   position: relative;
-  height: 235svh;
+  height: 280svh;
   background-color: #062a1d;
   --p: 0;
   --seal-fade: 1;
@@ -37,25 +37,43 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  padding-top: clamp(2.5rem, 6.5svh, 4.5rem);
+  justify-content: space-between;
+  padding: clamp(2rem, 5svh, 3.5rem) clamp(1.25rem, 4vw, 2.5rem) clamp(1.75rem, 4.5svh, 3rem);
   color: #f3efe6;
   opacity: var(--date-reveal);
-  transform: translateY(calc((1 - var(--date-reveal)) * 10svh)) scale(calc(0.94 + var(--date-reveal) * 0.06));
+  transform: translateY(calc((1 - var(--date-reveal)) * 8svh))
+    scale(calc(0.95 + var(--date-reveal) * 0.05));
   pointer-events: none;
   will-change: transform, opacity;
   overflow: hidden;
 }
 
-.save-date__couple {
-  margin: 0 0 clamp(0.75rem, 2.5svh, 1.75rem);
-  font-family: var(--font-serif);
-  font-size: clamp(0.85rem, 2.2vw, 1.15rem);
-  font-weight: 400;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: rgba(243, 239, 230, 0.88);
+.save-date__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
   text-align: center;
+}
+
+.save-date__couple {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(0.88rem, 1.9vw, 1.15rem);
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(243, 239, 230, 0.9);
+}
+
+.save-date__kicker {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(0.75rem, 1.45vw, 0.92rem);
+  font-weight: 400;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--color-gold-light);
 }
 
 .save-date__stack {
@@ -68,13 +86,13 @@
   font-optical-sizing: none;
   font-variation-settings: 'opsz' 18;
   font-variant-numeric: lining-nums;
-  font-size: clamp(9.5rem, 30svh, 19rem);
+  font-size: clamp(7.5rem, 25svh, 16rem);
   line-height: 0.8;
   letter-spacing: -0.02em;
   color: #f4f0e7;
   user-select: none;
   width: 100%;
-  flex: 1;
+  margin-block: auto;
 }
 
 .save-date__row {
@@ -93,16 +111,27 @@
   position: relative;
   z-index: 2;
   font-family: var(--font-serif);
-  font-size: clamp(0.75rem, 1.75vw, 1.05rem);
+  font-size: clamp(0.88rem, 2vw, 1.25rem);
   font-weight: 500;
-  line-height: 1.45;
-  letter-spacing: 0.22em;
+  line-height: 1.4;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(243, 239, 230, 0.92);
+  color: var(--color-gold-light);
   text-align: left;
   align-self: center;
-  margin-inline: clamp(0.2rem, 1vw, 0.75rem);
+  margin-inline: clamp(0.35rem, 1.4vw, 1.05rem);
   white-space: nowrap;
+}
+
+.save-date__full-date {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(0.88rem, 1.9vw, 1.15rem);
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(243, 239, 230, 0.9);
+  text-align: center;
 }
 
 /* Shared 16:9 Envelope Coordinate System:
@@ -134,16 +163,20 @@
   object-fit: cover;
   display: block;
   filter: brightness(0.8) saturate(1.38) contrast(1.12);
-  -webkit-mask-image: linear-gradient(180deg,
-      transparent 0%,
-      rgba(0, 0, 0, 0.95) 8%,
-      #000000 80%,
-      transparent 99%);
-  mask-image: linear-gradient(180deg,
-      transparent 0%,
-      rgba(0, 0, 0, 0.95) 8%,
-      #000000 80%,
-      transparent 99%);
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.95) 8%,
+    #000000 80%,
+    transparent 99%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.95) 8%,
+    #000000 80%,
+    transparent 99%
+  );
 }
 
 .emerald-pocket__vignette {
@@ -177,11 +210,13 @@
   position: absolute;
   inset: 0;
   /* Exact 42.7deg V-slope matching emerald-envelope-lace.jpg across all viewports */
-  clip-path: polygon(0% -100svh,
-      100% -100svh,
-      100% calc(55svh - 46.23vw),
-      50% 55svh,
-      0% calc(55svh - 46.23vw));
+  clip-path: polygon(
+    0% -100svh,
+    100% -100svh,
+    100% calc(55svh - 46.23vw),
+    50% 55svh,
+    0% calc(55svh - 46.23vw)
+  );
   background:
     radial-gradient(ellipse at 50% 28%, #104935 0%, #093526 60%, #06271c 100%);
   overflow: hidden;
@@ -197,16 +232,20 @@
   height: 100%;
   object-fit: cover;
   filter: brightness(0.74) saturate(1.38) contrast(1.06);
-  -webkit-mask-image: linear-gradient(180deg,
-      transparent 0%,
-      rgba(0, 0, 0, 0.45) 14%,
-      #000000 32%,
-      #000000 100%);
-  mask-image: linear-gradient(180deg,
-      transparent 0%,
-      rgba(0, 0, 0, 0.45) 14%,
-      #000000 32%,
-      #000000 100%);
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 14%,
+    #000000 32%,
+    #000000 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 14%,
+    #000000 32%,
+    #000000 100%
+  );
 }
 
 .emerald-flap__cap {
@@ -301,7 +340,8 @@
   border: none;
   background: transparent;
   cursor: pointer;
-  transform: translate(-50%, calc(-44% - (1 - var(--seal-fade)) * 26px)) scale(calc(0.84 + var(--seal-fade) * 0.16));
+  transform: translate(-50%, calc(-44% - (1 - var(--seal-fade)) * 26px))
+    scale(calc(0.84 + var(--seal-fade) * 0.16));
   opacity: var(--seal-fade);
   pointer-events: auto;
   will-change: transform, opacity;
@@ -323,7 +363,8 @@
   height: auto;
   display: block;
   filter:
-    drop-shadow(0 20px 28px rgba(1, 12, 8, 0.62)) drop-shadow(0 5px 10px rgba(1, 12, 8, 0.4));
+    drop-shadow(0 20px 28px rgba(1, 12, 8, 0.62))
+    drop-shadow(0 5px 10px rgba(1, 12, 8, 0.4));
   transition: transform 320ms var(--ease-editorial);
 }
 
@@ -381,21 +422,28 @@
   }
 
   .save-date-layer {
-    padding-top: 9svh;
+    padding-top: 6.5svh;
+    padding-bottom: 5.5svh;
   }
 
   .save-date__stack {
-    font-size: clamp(8.5rem, 42vw, 13.5rem);
-    line-height: 0.78;
+    font-size: clamp(7.2rem, 37vw, 11.5rem);
+    line-height: 0.8;
   }
 
   .save-date__label {
-    font-size: 0.72rem;
+    font-size: 0.82rem;
     letter-spacing: 0.2em;
-    margin-inline: 0.4rem;
+    margin-inline: 0.45rem;
+  }
+
+  .save-date__full-date {
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
   }
 }
 
+/* Under reduced motion, keep Scene 2 fully visible so date text is never hidden */
 @media (prefers-reduced-motion: reduce) {
   .emerald-runway {
     height: auto;
@@ -404,5 +452,19 @@
   .emerald-stage {
     position: relative;
     min-height: 100svh;
+  }
+
+  .emerald-flap-perspective,
+  .emerald-pocket,
+  .emerald-wax-seal,
+  .emerald-scroll-prompt {
+    display: none;
+  }
+
+  .save-date-layer {
+    position: relative;
+    min-height: 100svh;
+    opacity: 1;
+    transform: none;
   }
 }

@@ -66,7 +66,7 @@ export function HeroCountdown() {
         </h2>
 
         <p className="hero__meta">
-          {event.displayDate} &nbsp;·&nbsp; {venue.name}
+          {venue.name}
         </p>
 
         {/* Live Dynamic Countdown Timer */}
