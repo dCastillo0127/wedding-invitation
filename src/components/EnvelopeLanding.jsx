@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { weddingConfig } from '../config/weddingConfig';
 import './EnvelopeLanding.css';
 
@@ -6,24 +6,10 @@ function clamp01(value) {
   return Math.max(0, Math.min(1, value));
 }
 
-function getDateParts(isoDate) {
-  const match = String(isoDate || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if (match) {
-    return {
-      month: match[2],
-      day: match[3],
-      year: match[1].slice(-2),
-    };
-  }
-  return { month: '06', day: '19', year: '27' };
-}
-
 export function EnvelopeLanding() {
-  const { couple, event } = weddingConfig;
+  const { couple, event, venue } = weddingConfig;
   const runwayRef = useRef(null);
   const [progress, setProgress] = useState(0);
-
-  const dateParts = useMemo(() => getDateParts(event.isoDate), [event.isoDate]);
 
   useEffect(() => {
     let rafId = null;
@@ -57,21 +43,29 @@ export function EnvelopeLanding() {
   }, []);
 
   // Derive smooth staged scroll animation values (0 -> 1)
-  const sealFade = clamp01(1 - progress / 0.22);
-  const flapOpen = clamp01((progress - 0.04) / 0.42);
-  const pocketDrop = clamp01((progress - 0.16) / 0.44);
-  const dateReveal = clamp01((progress - 0.22) / 0.46);
+  const sealFade = clamp01(1 - progress / 0.24);
+  const flapOpen = clamp01((progress - 0.04) / 0.44);
+  const cardReveal = clamp01((progress - 0.24) / 0.48);
+  const pocketDrop = clamp01((progress - 0.28) / 0.52);
 
   const handleOpenClick = () => {
     const el = runwayRef.current;
     if (!el) return;
     const scrollableDistance = Math.max(0, el.offsetHeight - window.innerHeight);
+    // Smoothly scroll to the opened-card showcase point (~78% of runway)
     const targetY =
       progress < 0.55
-        ? el.offsetTop + scrollableDistance * 0.85
+        ? el.offsetTop + scrollableDistance * 0.8
         : el.offsetTop + el.offsetHeight;
 
     window.scrollTo({ top: targetY, behavior: 'smooth' });
+  };
+
+  const handleScrollToDetails = () => {
+    const heroEl = document.getElementById('hero');
+    if (heroEl) {
+      heroEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   return (
@@ -79,52 +73,64 @@ export function EnvelopeLanding() {
       id="envelope"
       ref={runwayRef}
       className="emerald-runway"
-      aria-label="Emerald Wedding Invitation Envelope and Save the Date"
+      aria-label="Emerald Wedding Invitation Envelope"
       style={{
         '--p': progress.toFixed(4),
         '--seal-fade': sealFade.toFixed(4),
         '--flap-open': flapOpen.toFixed(4),
+        '--card-reveal': cardReveal.toFixed(4),
         '--pocket-drop': pocketDrop.toFixed(4),
-        '--date-reveal': dateReveal.toFixed(4),
       }}
     >
       <div className="emerald-stage">
-        {/* Deep emerald backdrop for Scene 2 */}
+        {/* Deep velvet interior revealed as flap opens */}
         <div className="emerald-interior" aria-hidden="true" />
 
-        {/* Scene 2: Editorial Monumental Save the Date Typography */}
+        {/* Rising Initial Invitation Card ("You are invited" + Couple Names) */}
         <div
-          className="save-date-layer"
-          aria-hidden={dateReveal < 0.15}
+          className="emerald-card-layer"
+          aria-hidden={cardReveal < 0.15}
         >
-          <p className="save-date__couple">
-            {couple.groomFirst} + {couple.brideFirst}
-          </p>
-
-          <div
-            className="save-date__stack"
-            aria-label={`Save the Date: ${event.displayDate}`}
-          >
-            <div className="save-date__row save-date__row--top" aria-hidden="true">
-              <span>{dateParts.month[0]}</span>
-              <span>{dateParts.month[1]}</span>
-            </div>
-
-            <div className="save-date__row save-date__row--mid" aria-hidden="true">
-              <span className="save-date__digit-left">{dateParts.day[0]}</span>
-              <span className="save-date__label">
-                SAVE THE
-                <br />
-                DATE
+          <article className="emerald-invite-card" aria-label="Initial wedding invitation card">
+            <div className="emerald-invite-card__border">
+              <span className="emerald-invite-card__ornament" aria-hidden="true">
+                ✦
               </span>
-              <span className="save-date__digit-right">{dateParts.day[1]}</span>
-            </div>
+              <p className="emerald-invite-card__lead">{couple.invitationLead}</p>
+              <h2 className="emerald-invite-card__names">
+                <span>{couple.groomFirst}</span>
+                <span className="emerald-invite-card__amp" aria-hidden="true">
+                  &amp;
+                </span>
+                <span>{couple.brideFirst}</span>
+              </h2>
+              <p className="emerald-invite-card__fullnames">
+                {couple.groomFull} &amp; {couple.brideFull}
+              </p>
+              <div className="emerald-invite-card__rule" aria-hidden="true" />
+              <p className="emerald-invite-card__date">{event.displayDate}</p>
+              <p className="emerald-invite-card__venue">{venue.name}</p>
 
-            <div className="save-date__row save-date__row--bot" aria-hidden="true">
-              <span>{dateParts.year[0]}</span>
-              <span>{dateParts.year[1]}</span>
+              <button
+                type="button"
+                className="emerald-invite-card__cta"
+                onClick={handleScrollToDetails}
+              >
+                <span>Continue to Wedding Details</span>
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14M5 12l7 7 7-7" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
             </div>
-          </div>
+          </article>
         </div>
 
         {/* Lower Envelope Pocket with Photorealistic Emerald Scalloped Lace */}
@@ -158,7 +164,7 @@ export function EnvelopeLanding() {
             {/* Editorial Typography printed directly on the emerald flap */}
             <div className="emerald-flap__copy">
               <p className="emerald-flap__kicker">
-                {couple.envelopeKicker || 'A Love Letter From'}
+                {couple.envelopeKicker}
               </p>
               <h1 className="emerald-flap__names">
                 <span className="emerald-flap__first">{couple.groomFirst}</span>
@@ -189,7 +195,7 @@ export function EnvelopeLanding() {
           />
         </button>
 
-        {/* Bottom Scroll Prompt */}
+        {/* Bottom Scroll Prompt matching luxury stationery aesthetic */}
         <button
           type="button"
           className="emerald-scroll-prompt"
